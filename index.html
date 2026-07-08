@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>F1 Telemetry Hub - 2024 Race Calendar</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:ital,wght@0,400;0,700;0,800;0,900;1,400;1,700;1,800;1,900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#b9b7c3",
+                        "primary-fixed-dim": "#ffb4a7",
+                        "inverse-primary": "#be0e00",
+                        "surface-container-low": "#1b1b22",
+                        "surface-container": "#1f1f26",
+                        "surface-tint": "#ffb4a7",
+                        "on-tertiary": "#2f3131",
+                        "outline": "#b08780",
+                        "on-secondary-fixed": "#1b1b24",
+                        "surface-variant": "#34343b",
+                        "surface-container-high": "#292930",
+                        "surface-container-lowest": "#0d0e14",
+                        "on-error-container": "#ffdad6",
+                        "on-surface-variant": "#eabcb4",
+                        "primary": "#ffb4a7",
+                        "inverse-surface": "#e4e1eb",
+                        "primary-container": "#ff553d",
+                        "on-primary-container": "#5b0300",
+                        "secondary-container": "#494853",
+                        "outline-variant": "#5f3e39",
+                        "error": "#ffb4ab",
+                        "surface-container-highest": "#34343b",
+                        "secondary": "#c7c5d2",
+                        "surface": "#131319",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "tertiary": "#c6c6c7",
+                        "background": "#131319",
+                        "secondary-fixed-dim": "#c7c5d2",
+                        "on-surface": "#e4e1eb",
+                        "secondary-fixed": "#e4e1ee",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "on-primary": "#670400",
+                        "error-container": "#93000a",
+                        "surface-dim": "#131319",
+                        "on-secondary": "#302f39",
+                        "on-primary-fixed": "#400200",
+                        "surface-bright": "#393840",
+                        "on-background": "#e4e1eb",
+                        "tertiary-container": "#909191",
+                        "on-tertiary-container": "#282a2a",
+                        "on-primary-fixed-variant": "#910900",
+                        "primary-fixed": "#ffdad4",
+                        "inverse-on-surface": "#303037",
+                        "on-secondary-fixed-variant": "#464650",
+                        "on-error": "#690005",
+                        "tertiary-fixed": "#e2e2e2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "24px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "48px",
+                        "unit": "4px",
+                        "stack-sm": "8px",
+                        "gutter": "16px",
+                        "stack-lg": "48px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["JetBrains Mono"],
+                        "display-lg": ["Anybody"],
+                        "headline-sm": ["Anybody"],
+                        "headline-lg": ["Anybody"],
+                        "headline-md": ["Anybody"],
+                        "data-lg": ["JetBrains Mono"],
+                        "body-md": ["JetBrains Mono"],
+                        "body-lg": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "1.0", "fontWeight": "500"}],
+                        "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "900"}],
+                        "headline-sm": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                        "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "data-lg": ["20px", {"lineHeight": "1.0", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background selection:bg-primary selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 bg-surface/95 backdrop-blur-sm border-b-2 border-outline-variant">
+<div class="flex items-center gap-stack-md">
+<span class="font-display-lg text-headline-md italic uppercase tracking-tighter text-primary">F1 TELEMETRY</span>
+<nav class="hidden md:flex gap-gutter ml-stack-lg">
+<a class="font-headline-sm text-headline-sm text-on-surface-variant hover:text-primary transition-colors duration-150" href="#">Live Feed</a>
+<a class="font-headline-sm text-headline-sm text-primary border-b-2 border-primary" href="#">Calendar</a>
+<a class="font-headline-sm text-headline-sm text-on-surface-variant hover:text-primary transition-colors duration-150" href="#">Standings</a>
+</nav>
+</div>
+<div class="flex items-center gap-gutter">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="bg-surface-container border-b-2 border-outline-variant focus:border-primary text-on-surface text-label-sm font-label-sm uppercase py-2 pl-10 pr-4 w-64 outline-none transition-all" placeholder="SEARCH CIRCUITS..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-primary hover:scale-95 transition-transform">notifications</button>
+<button class="material-symbols-outlined text-primary hover:scale-95 transition-transform">settings</button>
+<div class="w-10 h-10 bg-surface-variant overflow-hidden border border-outline">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a Formula 1 race engineer wearing a black team shirt with technical branding. The engineer has a serious, focused expression, set against a blurred background of a high-tech mission control room with glowing data screens. The lighting is dramatic and technical, with high-contrast shadows reflecting the intense atmosphere of a racing weekend. The overall color palette is dominated by deep blacks, cool greys, and sharp red accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5dssHmZ1S697cxYOAuy0VLJg3DV9c9QiHffoN-qTbUgVRephG_BKfmhw0q361Xb3HhIVUfUvzA-L1Wfe3z509_zATIUaqeOVirG-H2bAkvB5klRgcnK1wSLcWZBrN39Wg-I-CzgT6MAB63drX-cp2Yw9ZOvD9k_u9YhXQ_JxPCFpNxxTMNAKLqO9Ue9HgW72_lQ9FRiOdkGEcF7TPrQ1CbKCckOKGXJ7P-nUegLYwzJAxlMUZ-hC72QRkfsQXRFVxUt4Esxofl9s"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-16 h-[calc(100vh-64px)] z-40 bg-surface-container w-64 border-r border-outline-variant">
+<div class="p-6 flex flex-col gap-unit">
+<span class="font-headline-sm text-headline-sm font-black text-primary">RACE CONTROL</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">SEASON 2024</span>
+</div>
+<nav class="flex-1 px-4 flex flex-col gap-2 py-4">
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:text-primary hover:bg-surface-variant hover:pl-6 transition-all duration-200 font-label-sm text-label-sm uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">sensors</span> Live Feed
+            </a>
+<a class="flex items-center gap-3 p-3 bg-primary text-on-primary-container font-bold italic clip-path-slant font-label-sm text-label-sm uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">calendar_today</span> Calendar
+            </a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:text-primary hover:bg-surface-variant hover:pl-6 transition-all duration-200 font-label-sm text-label-sm uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">leaderboard</span> Standings
+            </a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:text-primary hover:bg-surface-variant hover:pl-6 transition-all duration-200 font-label-sm text-label-sm uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">group_work</span> Teams
+            </a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:text-primary hover:bg-surface-variant hover:pl-6 transition-all duration-200 font-label-sm text-label-sm uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">history</span> Archive
+            </a>
+</nav>
+<div class="p-4 flex flex-col gap-4">
+<button class="bg-primary text-on-primary-container font-bold italic py-3 clip-path-slant-btn text-label-sm uppercase tracking-widest hover:brightness-110 transition-all">
+                UPGRADE TO PRO
+            </button>
+<div class="flex flex-col border-t border-outline-variant pt-4">
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:text-primary hover:pl-6 transition-all duration-200 font-label-sm text-label-sm uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">help</span> Support
+                </a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:text-primary hover:pl-6 transition-all duration-200 font-label-sm text-label-sm uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">logout</span> Logout
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="lg:ml-64 pt-16 min-h-screen flex flex-col">
+<section class="p-margin-desktop">
+<!-- Header Section -->
+<div class="mb-stack-lg border-l-8 border-primary pl-6">
+<h1 class="font-display-lg text-headline-lg uppercase italic tracking-tighter">2024 RACE CALENDAR</h1>
+<p class="font-body-lg text-on-surface-variant max-w-2xl mt-2">Precision scheduling for the pinnacle of motorsport. Sync your telemetry for real-time race data across 24 global destinations.</p>
+</div>
+<!-- Filter Tabs -->
+<div class="flex gap-gutter mb-stack-md border-b border-outline-variant pb-stack-sm overflow-x-auto">
+<button class="text-primary font-label-sm text-label-sm uppercase border-b-2 border-primary pb-2 px-2">All Rounds</button>
+<button class="text-on-surface-variant hover:text-primary font-label-sm text-label-sm uppercase pb-2 px-2 transition-colors">European Leg</button>
+<button class="text-on-surface-variant hover:text-primary font-label-sm text-label-sm uppercase pb-2 px-2 transition-colors">Americas</button>
+<button class="text-on-surface-variant hover:text-primary font-label-sm text-label-sm uppercase pb-2 px-2 transition-colors">Asia &amp; Oceania</button>
+<button class="text-on-surface-variant hover:text-primary font-label-sm text-label-sm uppercase pb-2 px-2 transition-colors">Middle East</button>
+</div>
+<!-- Race Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter">
+<!-- Card 1: Completed -->
+<div class="bg-surface-container border border-outline-variant race-card-hover transition-all duration-300 relative group overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-surface-variant group-hover:bg-primary transition-colors"></div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Round 01</span>
+<h2 class="font-headline-sm text-headline-sm mt-1">BAHRAIN GP</h2>
+</div>
+<span class="bg-surface-variant text-on-surface font-label-sm text-[10px] px-2 py-1 uppercase tracking-tighter border border-outline">Completed</span>
+</div>
+<div class="h-40 w-full flex items-center justify-center bg-surface-container-low mb-6 carbon-texture relative">
+
+<img class="relative z-10 w-4/5 h-4/5 object-contain" data-alt="A clean, minimalist vector graphic of the Bahrain International Circuit layout in white lines against a dark carbon fiber textured background. The image is technical and industrial, resembling a CAD drawing or a race engineer's telemetry display. F1 racing aesthetic with high-contrast red accents indicating start/finish lines and timing sectors. Professional, technical, and precise visual style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5VyVyTwU1lOLxyWCA8BV1UXtgNI42CNJ6aj9praWR7X5g1mV30XBXWBDHGfdwHRq8FA3KcZfOfowUgLY9tvkp5P9pHZh7_r625Y4EkISAEZVcRW2lG-LWFtuduqsl_i6WuAFsV0b0iiYrpKHi62eeKzXi2CyqMOeURrjo-vyMlKPsWp8R8qRWl4fXT_zcp-qTiB0EPyFhIi31-cALT5MX6mQQqzL3B4pbt6WZtL-oZcjyFzMcCX4li6rGOLj4AgghXL3ncb6e0zE"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<span class="block font-label-sm text-[10px] text-on-surface-variant uppercase mb-1">Race Date</span>
+<span class="font-data-lg text-data-lg text-on-surface">MAR 02</span>
+</div>
+<div class="text-right">
+<span class="block font-label-sm text-[10px] text-on-surface-variant uppercase mb-1">Local Time</span>
+<span class="font-data-lg text-data-lg text-on-surface">18:00</span>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-outline-variant flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sakhir, Bahrain</span>
+<button class="material-symbols-outlined text-primary hover:scale-110 transition-transform">analytics</button>
+</div>
+</div>
+</div>
+<!-- Card 2: Next Race -->
+<div class="bg-surface-container border-2 border-primary race-card-hover transition-all duration-300 relative group overflow-hidden">
+<div class="absolute top-0 right-0 p-2 bg-primary text-on-primary-container font-label-sm text-[10px] uppercase font-black italic px-4 z-10">Next Race</div>
+<div class="stripes-bg absolute inset-0 opacity-20 pointer-events-none"></div>
+<div class="p-6 relative z-10">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest font-bold">Round 05</span>
+<h2 class="font-headline-sm text-headline-sm mt-1">CHINESE GP</h2>
+</div>
+</div>
+<div class="h-40 w-full flex items-center justify-center bg-surface-container-low mb-6 carbon-texture border-y border-outline-variant">
+<img class="w-4/5 h-4/5 object-contain" data-alt="A technical vector illustration of the Shanghai International Circuit. The track layout is rendered in bright F1 Red against a dark, industrial charcoal background. Details include sector markings and DRS zones in subtle grey. The style is aggressive and high-contrast, mirroring a high-performance telemetry dashboard. Atmospheric lighting with a faint red digital glow." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCk2p7gFp62JdI1SHC5NoU6CNn5GuPRAhXg5i5DB0R--FiWQpviBHPDnQxROJ1F_-27bvTP9mO60Ij1owrkEhI7tZQYiZUw93r8yUNTUHMqZtpoCPUOM11aDuLGehAE0B3Kb66f381uCUmA1PYbuDOrE5nGAAAdPNFAcAZG2tqvzvQfXPbikUOYeexD5O-h9koa0QRV_0LT0ms0SnT7iP9wzIrJ5uIdzKfE2tm9JpZoqqIHMlTYzn6ktqkOMR5uYuLM65awiRzWkKQ"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<span class="block font-label-sm text-[10px] text-primary uppercase mb-1 font-bold">Race Date</span>
+<span class="font-data-lg text-data-lg text-primary">APR 21</span>
+</div>
+<div class="text-right">
+<span class="block font-label-sm text-[10px] text-primary uppercase mb-1 font-bold">Local Time</span>
+<span class="font-data-lg text-data-lg text-primary">15:00</span>
+</div>
+</div>
+<div class="mt-6 flex flex-col gap-2">
+<div class="flex justify-between text-label-sm font-label-sm uppercase text-on-surface-variant border-b border-outline-variant pb-2">
+<span>Practice 1</span>
+<span>FRI 11:30</span>
+</div>
+<div class="flex justify-between text-label-sm font-label-sm uppercase text-on-surface-variant border-b border-outline-variant pb-2">
+<span>Qualifying</span>
+<span>SAT 15:00</span>
+</div>
+</div>
+<button class="w-full mt-6 bg-primary text-on-primary-container font-bold italic py-3 clip-path-slant-btn text-label-sm uppercase tracking-widest hover:bg-primary-container transition-all">
+                            VIEW LIVE TELEMETRY
+                        </button>
+</div>
+</div>
+<!-- Card 3: Upcoming -->
+<div class="bg-surface-container border border-outline-variant race-card-hover transition-all duration-300 relative group overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-surface-variant group-hover:bg-primary transition-colors"></div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Round 06</span>
+<h2 class="font-headline-sm text-headline-sm mt-1">MIAMI GP</h2>
+</div>
+<span class="bg-outline-variant text-on-surface-variant font-label-sm text-[10px] px-2 py-1 uppercase tracking-tighter border border-outline-variant">Upcoming</span>
+</div>
+<div class="h-40 w-full flex items-center justify-center bg-surface-container-low mb-6 carbon-texture">
+<img class="w-4/5 h-4/5 object-contain" data-alt="A detailed circuit map of the Miami International Autodrome. The layout is presented in a glowing cyan and primary red color scheme on a dark asphalt-grey background. The style is neon-technical, reflecting the vibrant energy of Miami within a strict F1 engineering framework. Sharp lines, clear sector markers, and a sense of high-speed aerodynamics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUPdIfQ5DY9rr5XawisgNdP181TbvfoZcDHIonyhC9Syn2X7neep7sYOZxqrcmCmWvOlbVi_q8IT3VQrxthQPA09OGCCuSsasrK9nK_Zyx8U_EG_VB96nxzKfB5ux_nkRhe_TuZ7O65V3qJesV82-C-smPZjmOglZYesnwMkGGR57gx0MgXqgImHIt1L6eNU-ekMeTmldkDXt1PIbDW9-To6_HmTPVw9u86rKwVelFf7RRVp7RbVsb1n9SwH_Jt560WqFE4QLZUi8"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<span class="block font-label-sm text-[10px] text-on-surface-variant uppercase mb-1">Race Date</span>
+<span class="font-data-lg text-data-lg text-on-surface">MAY 05</span>
+</div>
+<div class="text-right">
+<span class="block font-label-sm text-[10px] text-on-surface-variant uppercase mb-1">Local Time</span>
+<span class="font-data-lg text-data-lg text-on-surface">16:00</span>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-outline-variant flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Miami, USA</span>
+<button class="material-symbols-outlined text-primary hover:scale-110 transition-transform">event_available</button>
+</div>
+</div>
+</div>
+<!-- Card 4: Upcoming -->
+<div class="bg-surface-container border border-outline-variant race-card-hover transition-all duration-300 relative group overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-surface-variant group-hover:bg-primary transition-colors"></div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Round 07</span>
+<h2 class="font-headline-sm text-headline-sm mt-1">EMILIA ROMAGNA</h2>
+</div>
+<span class="bg-outline-variant text-on-surface-variant font-label-sm text-[10px] px-2 py-1 uppercase tracking-tighter border border-outline-variant">Upcoming</span>
+</div>
+<div class="h-40 w-full flex items-center justify-center bg-surface-container-low mb-6 carbon-texture">
+<img class="w-4/5 h-4/5 object-contain" data-alt="Circuit map of the Imola track, Italy. Minimalist white line-art on a dark charcoal background. Technical annotations for corner numbers and elevation changes are visible in a small monospaced font. The visual language is that of a professional racing team's strategy document—dense with data but elegantly presented. High-contrast red accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9D11B1SQdSlKAxZ70ib6voD3A2r_sDw85Nn3r3d7ir6F7zGCDB2ezvMV2Y86BGIiiFv1QKk3NNBAA9QlLzZeWhz98w5YmRYHkaHyHaUsp1td-U1CwjAgLM29MSMg_WFhK9XV7r9jWnhrEt1Zo2iUwRskcs2OTapQ5TROvIZczR0hs35zgSptiLLKCUfjkPSzrVb9NDh_4APJSJ2iRmNOfQlR8niIQQaZ0RSyX5ThrUVj6rr-IhhNkHq8bH6AdQwzd-0efzYgwNpw"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<span class="block font-label-sm text-[10px] text-on-surface-variant uppercase mb-1">Race Date</span>
+<span class="font-data-lg text-data-lg text-on-surface">MAY 19</span>
+</div>
+<div class="text-right">
+<span class="block font-label-sm text-[10px] text-on-surface-variant uppercase mb-1">Local Time</span>
+<span class="font-data-lg text-data-lg text-on-surface">15:00</span>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-outline-variant flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Imola, Italy</span>
+<button class="material-symbols-outlined text-primary hover:scale-110 transition-transform">event_available</button>
+</div>
+</div>
+</div>
+<!-- Card 5: Upcoming -->
+<div class="bg-surface-container border border-outline-variant race-card-hover transition-all duration-300 relative group overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-surface-variant group-hover:bg-primary transition-colors"></div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Round 08</span>
+<h2 class="font-headline-sm text-headline-sm mt-1">MONACO GP</h2>
+</div>
+<span class="bg-outline-variant text-on-surface-variant font-label-sm text-[10px] px-2 py-1 uppercase tracking-tighter border border-outline-variant">Upcoming</span>
+</div>
+<div class="h-40 w-full flex items-center justify-center bg-surface-container-low mb-6 carbon-texture">
+<img class="w-4/5 h-4/5 object-contain" data-alt="Iconic street circuit layout of Monte Carlo, Monaco. The image uses a technical blueprint aesthetic with glowing gold and white lines on a deep black background. Every twist and turn is precisely rendered, including the famous Fairmont Hairpin and the Tunnel. The style is premium and high-stakes, fitting for the prestige of Monaco." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXGfSqLA4J8yHmZ1eZ9sxCzFDfHSyYvJ0p16GnGr8GZe2igb5y965GYvj76j6oNFN_Q_T7CigcQMBMYmFbsjr5QQuOUzVzw54KvfuJ4K8xrVGUzoWGn9ak_dtbLPowP7zy-QBFSt9ePx6AyhLbekU5U82yrzvhpspPmZ7I353KMq6AsNJ0chQUWcH6-NEIT4ClJ98iC0S1pLvIIPlJgyvUAJs0PfQFdq5n6y8absoODjv9K4FOKM2MAnWqvqP6FDY0pptTYG50GCo"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<span class="block font-label-sm text-[10px] text-on-surface-variant uppercase mb-1">Race Date</span>
+<span class="font-data-lg text-data-lg text-on-surface">MAY 26</span>
+</div>
+<div class="text-right">
+<span class="block font-label-sm text-[10px] text-on-surface-variant uppercase mb-1">Local Time</span>
+<span class="font-data-lg text-data-lg text-on-surface">15:00</span>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-outline-variant flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Monte Carlo, Monaco</span>
+<button class="material-symbols-outlined text-primary hover:scale-110 transition-transform">event_available</button>
+</div>
+</div>
+</div>
+<!-- Card 6: Upcoming -->
+<div class="bg-surface-container border border-outline-variant race-card-hover transition-all duration-300 relative group overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-surface-variant group-hover:bg-primary transition-colors"></div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Round 09</span>
+<h2 class="font-headline-sm text-headline-sm mt-1">CANADIAN GP</h2>
+</div>
+<span class="bg-outline-variant text-on-surface-variant font-label-sm text-[10px] px-2 py-1 uppercase tracking-tighter border border-outline-variant">Upcoming</span>
+</div>
+<div class="h-40 w-full flex items-center justify-center bg-surface-container-low mb-6 carbon-texture">
+<img class="w-4/5 h-4/5 object-contain" data-alt="Technical drawing of the Circuit Gilles Villeneuve in Montreal. High-contrast white lines on a carbon fiber weave background. Features the Wall of Champions marker in red. The overall feel is industrial and high-performance, emphasizing the technical nature of the track. Sharp typography and clean vector art." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWZvG-cMX2RgQCqcACfmFe80pMgwPJdNdX__lmA8rnUwHTAZ_M2wMS-4SDiDZgJyjtoLwOeO1RVy7dub3FUHO_UmP_b2xjUJ8ogXUF9UmAfS7UnuGayW7uTjhI15_9AJSLBmx9Dcl3ZKkzof0_60NJmjoUOdx7-eojGDH5B0AjinIXoBxsoB12WN46fDYyFV1YgRQM8mySeewainpYtx2Azg0kVVeii7KB7IOw-y9uYQDqaQWDrc8q27VO75wLhQSOy35D6HE0CD0"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<span class="block font-label-sm text-[10px] text-on-surface-variant uppercase mb-1">Race Date</span>
+<span class="font-data-lg text-data-lg text-on-surface">JUN 09</span>
+</div>
+<div class="text-right">
+<span class="block font-label-sm text-[10px] text-on-surface-variant uppercase mb-1">Local Time</span>
+<span class="font-data-lg text-data-lg text-on-surface">14:00</span>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-outline-variant flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Montreal, Canada</span>
+<button class="material-symbols-outlined text-primary hover:scale-110 transition-transform">event_available</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full mt-auto flex flex-col items-center justify-center gap-stack-md px-margin-desktop py-stack-lg bg-surface-container-lowest border-t-4 border-surface-variant">
+<div class="flex flex-col items-center gap-2">
+<span class="font-headline-sm text-primary uppercase italic tracking-tighter">F1 TELEMETRY HUB</span>
+<p class="font-label-sm text-label-sm text-on-tertiary-fixed-variant uppercase tracking-widest text-center">© 2024 FORMULA 1 TELEMETRY HUB. DATA PROVIDED BY FIA.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-gutter">
+<a class="font-label-sm text-label-sm text-on-tertiary-fixed-variant hover:text-primary transition-colors uppercase tracking-widest" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-tertiary-fixed-variant hover:text-primary transition-colors uppercase tracking-widest" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-tertiary-fixed-variant hover:text-primary transition-colors uppercase tracking-widest" href="#">Technical Docs</a>
+<a class="font-label-sm text-label-sm text-on-tertiary-fixed-variant hover:text-primary transition-colors uppercase tracking-widest" href="#">Contact Engineer</a>
+</div>
+<div class="flex gap-4">
+<div class="w-2 h-2 bg-primary"></div>
+<div class="w-2 h-2 bg-secondary"></div>
+<div class="w-2 h-2 bg-outline"></div>
+</div>
+</footer>
+</main>
+<!-- Micro-interactions Script -->
+<script>
+        document.querySelectorAll('.race-card-hover').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const icon = card.querySelector('.material-symbols-outlined');
+                if (icon) icon.classList.add('animate-pulse');
+            });
+            card.addEventListener('mouseleave', () => {
+                const icon = card.querySelector('.material-symbols-outlined');
+                if (icon) icon.classList.remove('animate-pulse');
+            });
+        });
+    </script>
+</body></html>
